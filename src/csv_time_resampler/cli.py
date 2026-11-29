@@ -28,7 +28,7 @@ def resample(rows: list[tuple[datetime, float]], interval: timedelta, method: st
     left = 0
     current = start
     while current <= end:
-        while left + 1 < len(samples) and samples[left + 1][0] < current:
+        while left + 1 < len(samples) and samples[left + 1][0] <= current:
             left += 1
         if samples[left][0] == current:
             value = samples[left][1]
